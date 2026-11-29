@@ -44,3 +44,11 @@ test('an agent without a name keeps the app name', async (t) => {
     assert.equal(await titleOf(t, { agent: 'agy', terminal_title_stripped: 'Antigravity', name }), 'Antigravity');
   }
 });
+
+test('an agent with no app name and an empty title shows the agent name', async (t) => {
+  assert.equal(await titleOf(t, { agent: 'droid', terminal_title_stripped: '', name: 'reviewer' }), 'reviewer');
+});
+
+test('an agent with no app name, no title and no agent name stays blank', async (t) => {
+  assert.equal(await titleOf(t, { agent: 'droid', terminal_title_stripped: '' }), '');
+});
